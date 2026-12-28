@@ -1,0 +1,5 @@
+const fs=require('node:fs'),cfg=require('./flight.json'),{draw}=require('./motion.js')
+const art=fs.readFileSync(__dirname+'/fisher.svg','utf8')
+const frames=Array.from({length:240},(_,i)=>draw(cfg,art,i))
+for(const f of frames)if((f.match(/<svg /g)||[]).length!==1)throw Error('nested viewport')
+console.log(JSON.stringify(frames))

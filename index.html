@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>苇间一闪 · 湿地观察册</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#ece7d8;color:#133d3c;font:15px "Microsoft YaHei",system-ui,sans-serif}main{width:min(948px,96%);margin:16px auto 26px}header,.line,.switch,.scrub,.tools,.tabs,footer,.brand{display:flex;align-items:center}header,footer,.line,.tools{justify-content:space-between}
+header{margin:0 5px 12px;gap:10px}.brand{gap:14px}h1{margin:0;letter-spacing:.12em;font:900 clamp(26px,4vw,37px) Georgia,"Songti SC",STSong,serif;letter-spacing:.13em}.seal{width:53px;height:53px}.kicker{font:bold 11px Georgia,serif;letter-spacing:.17em;color:#976032}header aside{text-align:right;font:12px/1.8 Georgia,serif;letter-spacing:.09em}
+article{background:#fffaea;padding:12px 12px 0;border:1px solid #b6af92;box-shadow:0 7px 20px #41331614;border-radius:5px}#art{border:1px solid #557268;overflow:hidden;border-radius:2px}#art svg{display:block;width:100%;height:auto}.line{gap:10px;margin:13px 6px 9px;flex-wrap:wrap}.line strong{font:900 20px Georgia,STSong,serif;letter-spacing:.05em}.line b,output,.scrub{font:700 14px ui-monospace,Consolas,monospace;font-variant-numeric:tabular-nums}.line b{border-left:3px solid #bc5627;padding:1px 7px;color:#a04018}.measure{font-size:13px;display:flex;gap:22px}.measure output{display:inline-block;width:55px}.scrub{gap:10px;margin:0 6px;font-size:12px}
+input[type=range]{width:100%;margin:0;appearance:none;background:linear-gradient(to right,#b95727 var(--p),#c5d0bd var(--p)) center/100% 6px no-repeat;height:34px;cursor:pointer;touch-action:pan-y}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:21px;height:21px;background:#ae4317;border-radius:50%;border:3px solid #fffbf1;box-shadow:0 0 0 1px #a34822}input[type=range]::-moz-range-thumb{background:#ad461a;border-radius:50%}
+.tools{gap:6px;flex-wrap:wrap;padding:5px 5px 14px}.tabs,.switch{gap:7px}button,label{cursor:pointer;-webkit-tap-highlight-color:transparent}button{font:600 14px system-ui;border:1px solid #a0ad91;border-radius:6px;padding:0 15px;min-height:44px;background:#fffbef;color:inherit;display:inline-flex;align-items:center;justify-content:center;gap:6px}button:hover,button[aria-pressed=true]{background:#e5ecd7;border-color:#164f48}button svg{width:16px;height:16px;fill:currentColor}#toggle{background:#124f4a;color:#fffbef;border:1px solid #124f4a;padding:0 23px}button[data-t="110"]{color:#9f3c12;border-color:#b35223}button[data-t="110"][aria-pressed=true]{background:#fddbb0}button:active{transform:translateY(1px)}:focus-visible{outline:3px solid #bd5119;outline-offset:2px}
+footer{margin:10px 4px;font-size:12px;color:#41594d;gap:6px;flex-wrap:wrap}input[type=checkbox]{accent-color:#174e47;width:17px;height:17px}footer label{display:flex;align-items:center;gap:5px;min-height:32px}#policy{color:#815528}
+@media(max-width:780px){.tools{justify-content:center;gap:8px}.tabs,.switch{flex:1 0 100%}.tabs button,.switch button{flex:1}button{padding:0 7px}.measure{gap:7px}.line{justify-content:space-between}.seal{width:43px;height:43px}.brand{gap:8px}article{padding:6px 6px 0}.kicker{font-size:10px}header aside{font-size:10px}footer{justify-content:center}footer span.hint{display:none}}
+@media(max-width:515px){main{margin-top:12px}.line{gap:6px}.line strong{font-size:18px}.measure{width:100%;justify-content:space-between;font-size:12px}.measure output{width:auto;min-width:38px}.scrub{font-size:10px;gap:6px}.kicker{letter-spacing:.07em}.switch,.tabs{gap:4px}button{font-size:13px;padding:0 4px}#toggle{padding:0 5px}header aside{letter-spacing:0}.tools{padding:5px 1px 10px}}
+</style></head>
+<body><main>
+<header><div class="brand"><svg class="seal" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="29" fill="#124b46"/><circle cx="30" cy="30" r="25" fill="none" stroke="#fff2cf"/><path d="M15 44Q39 33 30 11M24 44L16 21M34 41L44 23M15 47Q35 41 43 44" fill="none" stroke="#fff2cf" stroke-width="2"/><path d="M16 24L13 16M31 19L30 11M43 27L47 20" stroke="#ffb963" stroke-width="5" stroke-linecap="round"/></svg><div><div class="kicker">湿地观察册　/　PLATE 07</div><h1>苇间一闪</h1></div></div><aside>普通翠鸟<br><i>Alcedo atthis</i></aside></header>
+<article aria-label="翠鸟点水动画"><div id="art"></div>
+<div class="line"><div><b>F<span id="num">000</span></b> <strong id="phase"></strong></div><div class="measure"><span>喙尖入水 <output id="depth" aria-live="off"></output> px</span><span>首圈半径 <output id="rad" aria-live="off"></output> px</span></div></div>
+<div class="scrub"><span><span id="stamp">0.00</span>s</span><input type="range" id="range" min="0" max="239" step="1" value="0" aria-label="定位到帧"><span>8.00s</span></div>
+<div class="tools"><div class="switch"><button id="toggle">播放</button><button id="prev">上一帧</button><button id="next">下一帧</button><button id="slow" aria-pressed="false">慢放 ×¼</button></div>
+<div class="tabs" aria-label="分镜定位"><button data-t="0">停栖</button><button data-t="78">展翼</button><button data-t="110">点水</button><button data-t="114">最深</button><button data-t="119">出水</button><button data-t="232">回栖</button></div></div></article>
+<footer><span>30 帧 / 秒　·　插画示意，读数按原画像素</span><span class="hint">← → 逐帧　空格 播放或暂停</span><label><input id="still" type="checkbox">减少动效 <span id="policy"></span></label></footer>
+</main><script src="motion.js"></script>
+<script>
+'use strict';
+const cfg={"width":900,"height":480,"period":240,"fps":30,"wrap":1300,"water":346,"impact":110,"tracks":[[0,278,161,3,0],[40,278,165,6,0],[55,252,182,-8,14],[78,349,137,20,103],[98,436,264,56,44],[110,482,346,48,0],[114,504,358,52,4],[119,535,346,48,75],[128,637,261,34,86],[145,793,166,-19,71],[171,1140,106,-9,16],[180,1260,90,-9,46],[200,1400,120,4,78],[222,1558,117,-6,50],[232,1578,161,3,0],[240,1578,161,3,0]]};
+const art=`<svg xmlns="http://www.w3.org/2000/svg" width="200" height="220" viewBox="-184 -130 200 220">
+<g id="fisher" stroke="#102f3a" stroke-linejoin="round" stroke-linecap="round">
+ <path fill="#194d67" stroke-width="2.4" d="M-117 38Q-139 55-173 51L-156 63L-169 62Q-140 77-110 63L-98 54Z"/>
+ <path fill="#47a29c" d="M-158 58Q-134 57-112 45L-118 54Q-137 61-158 58"/>
+ <path fill="#db682d" stroke-width="2.6" d="M-111 61L-104 73L-95 76L-103 72L-104 58M-94 60L-91 71L-81 74L-90 70L-87 58"/>
+ <path fill="#e87b38" stroke-width="2.8" d="M-131 52C-119 30-120 10-86-5C-73-14-46-10-48 9Q-51 17-61 22C-60 49-87 90-131 52Z"/>
+ <path fill="#fabe64" stroke="none" d="M-81 27Q-71 40-93 62C-77 56-68 42-67 23L-70 20Z"/>
+ <path fill="#fff4d4" stroke="none" d="M-48 5L-53 16L-64 31L-75 35L-70 28L-80 31L-74 15Z"/>
+ <path fill="#154968" stroke-width="2.6" d="M-106 8Q-104-14-72-22Q-47-28-41-5L-48 5L-70 15L-93 14L-87 9Z"/>
+ <path fill="#1f9594" stroke="none" d="M-104 5Q-92-20-61-21Q-87-15-89 0L-81-9L-79-3L-75-9L-66-3L-89 8Z"/>
+ <path fill="#fff6d8" stroke="none" d="M-97 9L-86 7L-83 13L-100 19Z"/>
+ <path fill="#e27931" stroke="none" d="M-82 5L-71 3L-61 7L-76 12L-83 11Z"/>
+ <path fill="#092938" stroke-width="2" d="M-50-5L0 0L-53 6Z"/>
+ <path fill="#ffb362" stroke="none" d="M-50 1L-10 0L-51 4Z"/>
+ <path fill="none" stroke="#5dcac7" stroke-width="2.5" d="M-86-11l4-2M-78-15l4-1M-69-17l4-1M-59-17l3 1M-89-5l4-2M-80-9l3-1M-69-11l2-1"/>
+ <circle cx="-59" cy="-2" r="6.5" fill="#ffdf9a"/>
+ <circle cx="-59" cy="-2" r="5" fill="#071c2b"/>
+ <circle cx="-57" cy="-4" r="1.8" fill="#fff" stroke="none"/>
+ <g id="pinion">
+  <path fill="#195675" stroke-width="2.6" d="M-85 26Q-90 7-113 18Q-127 25-152 48L-146 50L-155 55Q-123 58-100 46L-105 46Q-87 39-85 26Z"/>
+  <path fill="#279c9e" stroke="none" d="M-88 24C-101 14-118 25-141 43L-112 36L-123 43Q-92 37-88 24"/>
+  <path fill="none" stroke="#91dace" stroke-width="2" d="M-104 23l3 0M-111 27l4-1M-116 31l3-1M-101 30l4-2M-126 46l17-5M-141 49l9-2"/>
+  <path fill="none" stroke-width="1.5" d="M-151 51L-129 45M-129 51L-111 45"/>
+ </g>
+ <path fill="none" stroke="#9f411c" stroke-width="1.7" d="M-83 43l2-4M-94 52l2-3M-87 52l2-4M-99 57l2-2M-111 61l3 1"/>
+</g>
+</svg>`;
+const $=id=>document.getElementById(id);
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const frames=[0,78,110,114,119,145,232];
+const segments=[[0,'枝头停栖'],[40,'屈身起跳'],[56,'迎风展翅'],[79,'向下俯冲'],[110,'喙尖触水'],[111,'探入水中'],[114,'最深一刻'],[115,'抬头出水'],[119,'离开水面'],[129,'沿岸掠过'],[166,'绕过苇丛'],[201,'滑翔回栖'],[232,'回到枝头']];
+let time=0,speed=1,playing=false,tick=null,prev=-1,request=0;
+$('art').innerHTML=Brush.draw(cfg,art,0);
+function show(){
+ const i=Math.floor(time);if(i===prev)return;prev=i;
+ const p=Brush.sample(cfg,i);
+ $('live').innerHTML=Brush.layer(cfg,art,i);
+ $('range').value=i;
+ $('range').style.setProperty('--p',(i*100/239)+'%');
+ $('num').textContent=String(i).padStart(3,'0');
+ $('phase').textContent=segments.filter(v=>v[0]<=i).at(-1)[1];
+ $('range').setAttribute('aria-valuetext','第 '+i+' 帧，'+$('phase').textContent);
+ $('depth').textContent=p.depth.toFixed(2);
+ $('rad').textContent=p.waves[0].opacity>0?p.waves[0].radius.toFixed(2):'—';
+ $('stamp').textContent=(i/cfg.fps).toFixed(2);
+ for(const item of document.querySelectorAll('[data-t]'))item.setAttribute('aria-pressed',+item.dataset.t===i)
+}
+function run(now){
+ if(!playing)return;
+ if(tick!==null)time=(time+Math.max(0,now-tick)*speed*cfg.fps/1000)%cfg.period;
+ tick=now;show();request=requestAnimationFrame(run)
+}
+function play(v){
+ cancelAnimationFrame(request);playing=v;tick=null;
+ $('toggle').setAttribute('aria-label',v?'暂停':'播放');
+ $('toggle').innerHTML=v?'<svg viewBox="0 0 20 20"><path d="M4 3h4v14H4zm8 0h4v14h-4z"/></svg>暂停':'<svg viewBox="0 0 20 20"><path d="M5 2L18 10L5 18Z"/></svg>播放';
+ if(v)request=requestAnimationFrame(run)
+}
+function seek(i){play(false);time=(Number(i)+cfg.period)%cfg.period;show()}
+$('toggle').onclick=()=>play(!playing);
+$('range').onpointerdown=()=>play(false);
+$('range').oninput=e=>seek(e.target.value);
+$('prev').onclick=()=>seek(Math.floor(time)-1);
+$('next').onclick=()=>seek(Math.floor(time)+1);
+for(const item of document.querySelectorAll('[data-t]'))item.onclick=()=>seek(item.dataset.t);
+$('slow').onclick=()=>{speed=speed===1?.25:1;$('slow').setAttribute('aria-pressed',speed!==1);$('slow').textContent=speed===1?'慢放 ×¼':'慢放中 ×¼';tick=null};
+$('still').onchange=()=>{if($('still').checked)play(false);$('policy').textContent=$('still').checked?'手动播放':'自动起播'};
+reduced.addEventListener('change',()=>{$('still').checked=reduced.matches;$('still').onchange()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)play(false)});
+document.addEventListener('keydown',e=>{
+ if(e.altKey||e.metaKey||e.ctrlKey)return;
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();seek(Math.floor(time)+(e.key==='ArrowLeft'?-1:1))}
+ if(e.code==='Space'&&!e.target.closest('button,input')){e.preventDefault();if(!e.repeat)play(!playing)}
+});
+$('still').checked=reduced.matches;$('still').onchange();show();play(!reduced.matches&&!document.hidden);
+</script></body></html>

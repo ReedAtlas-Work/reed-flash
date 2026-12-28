@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="530" viewBox="0 0 1080 530">
+<title>Reed Flash | six-panel director's sketch, not to scale</title>
+<defs>
+ <g id="plate"><rect width="332" height="181" rx="8" fill="#fcf1d3"/><circle cx="264" cy="58" r="37" fill="#ffca78"/>
+ <path fill="#ccdbba" d="M0 88Q44 43 144 86T332 67V131H0"/>
+ <path d="M0 130H332V173Q332 181 324 181H8Q0 181 0 173Z" fill="#99ccc1"/>
+ <path d="M0 112Q50 84 101 84" fill="none" stroke="#925a3b" stroke-width="5"/>
+ <path d="M15 177L10 48M10 147Q0 108 0 106M15 143Q16 108 43 101M316 172L311 80M316 163Q314 137 329 123M320 174Q308 153 295 148" stroke="#267466" stroke-width="4" fill="none"/>
+ <path d="M174 130h8M178 126v8" stroke="#c2602f" stroke-width="1.4"/></g>
+ <g id="pose" stroke-linejoin="round" stroke="#193e4c" stroke-width="1.8"><path fill="#ef9448" d="M-53 24Q-39-8-15-1Q-18 28-53 24Z"/><path d="M0 0L-25 2L-40 6Q-35-16-18-8L-15-3Z" fill="#259699"/><path d="M-43 22L-64 25L-48 16" fill="#295566"/><circle cx="-22" cy="-2" r="1.6"/></g>
+ <path id="wing" d="M-32 10Q-56 5-62 19Q-39 26-32 10" fill="#156071" stroke="#15394a" stroke-width="2"/>
+</defs>
+<rect width="1080" height="530" fill="#174743"/><g fill="#ffefc7" font-family="monospace" font-size="15">
+<text x="20" y="30" font-size="17">REED FLASH   /   BLOCKING 07                               +   FIRST CONTACT</text>
+<g transform="translate(20 48)"><use href="#plate"/><g transform="translate(102 59) rotate(3)"><use href="#pose"/><use href="#wing" transform="rotate(0 -32 10)"/></g><text x="1" y="205">000    HOLD ON THE TWIG</text></g>
+<g transform="translate(374 48)"><use href="#plate"/><g transform="translate(132 52) rotate(20)"><use href="#pose"/><use href="#wing" transform="rotate(103 -32 10)"/></g><text x="1" y="205">078    LIFT THE WING</text></g>
+<g transform="translate(728 48)"><use href="#plate"/><g transform="translate(178 130) rotate(48)"><use href="#pose"/><use href="#wing" transform="rotate(0 -32 10)"/></g><text x="1" y="205">110    BEAK ON THE CROSS</text></g>
+<g transform="translate(20 282)"><use href="#plate"/><g transform="translate(186 134.5) rotate(52)"><use href="#pose"/><use href="#wing" transform="rotate(4 -32 10)"/></g><ellipse cx="178" cy="130" rx="5" ry="2.5" stroke="#184c4c" fill="none"/><text x="1" y="205">114    DIP, RING STAYS LEFT</text></g>
+<g transform="translate(374 282)"><use href="#plate"/><g transform="translate(236 98) rotate(34)"><use href="#pose"/><use href="#wing" transform="rotate(86 -32 10)"/></g><ellipse cx="178" cy="130" rx="15" ry="2.5" stroke="#184c4c" fill="none"/><text x="1" y="205">128    LEAVE THE RINGS</text></g>
+<g transform="translate(728 282)"><use href="#plate"/><g transform="translate(291 62) rotate(-19)"><use href="#pose"/><use href="#wing" transform="rotate(71 -32 10)"/></g><ellipse cx="178" cy="130" rx="23" ry="2.5" stroke="#184c4c" fill="none"/><text x="1" y="205">145    OUT, THEN RE-ENTER LEFT</text></g>
+</g></svg>

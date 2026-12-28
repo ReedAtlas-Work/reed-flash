@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="220" viewBox="-184 -130 200 220">
+<g id="fisher" stroke="#102f3a" stroke-linejoin="round" stroke-linecap="round">
+ <path fill="#194d67" stroke-width="2.4" d="M-117 38Q-139 55-173 51L-156 63L-169 62Q-140 77-110 63L-98 54Z"/>
+ <path fill="#47a29c" d="M-158 58Q-134 57-112 45L-118 54Q-137 61-158 58"/>
+ <path fill="#db682d" stroke-width="2.6" d="M-111 61L-104 73L-95 76L-103 72L-104 58M-94 60L-91 71L-81 74L-90 70L-87 58"/>
+ <path fill="#e87b38" stroke-width="2.8" d="M-131 52C-119 30-120 10-86-5C-73-14-46-10-48 9Q-51 17-61 22C-60 49-87 90-131 52Z"/>
+ <path fill="#fabe64" stroke="none" d="M-81 27Q-71 40-93 62C-77 56-68 42-67 23L-70 20Z"/>
+ <path fill="#fff4d4" stroke="none" d="M-48 5L-53 16L-64 31L-75 35L-70 28L-80 31L-74 15Z"/>
+ <path fill="#154968" stroke-width="2.6" d="M-106 8Q-104-14-72-22Q-47-28-41-5L-48 5L-70 15L-93 14L-87 9Z"/>
+ <path fill="#1f9594" stroke="none" d="M-104 5Q-92-20-61-21Q-87-15-89 0L-81-9L-79-3L-75-9L-66-3L-89 8Z"/>
+ <path fill="#fff6d8" stroke="none" d="M-97 9L-86 7L-83 13L-100 19Z"/>
+ <path fill="#e27931" stroke="none" d="M-82 5L-71 3L-61 7L-76 12L-83 11Z"/>
+ <path fill="#092938" stroke-width="2" d="M-50-5L0 0L-53 6Z"/>
+ <path fill="#ffb362" stroke="none" d="M-50 1L-10 0L-51 4Z"/>
+ <path fill="none" stroke="#5dcac7" stroke-width="2.5" d="M-86-11l4-2M-78-15l4-1M-69-17l4-1M-59-17l3 1M-89-5l4-2M-80-9l3-1M-69-11l2-1"/>
+ <circle cx="-59" cy="-2" r="6.5" fill="#ffdf9a"/>
+ <circle cx="-59" cy="-2" r="5" fill="#071c2b"/>
+ <circle cx="-57" cy="-4" r="1.8" fill="#fff" stroke="none"/>
+ <g id="pinion">
+  <path fill="#195675" stroke-width="2.6" d="M-85 26Q-90 7-113 18Q-127 25-152 48L-146 50L-155 55Q-123 58-100 46L-105 46Q-87 39-85 26Z"/>
+  <path fill="#279c9e" stroke="none" d="M-88 24C-101 14-118 25-141 43L-112 36L-123 43Q-92 37-88 24"/>
+  <path fill="none" stroke="#91dace" stroke-width="2" d="M-104 23l3 0M-111 27l4-1M-116 31l3-1M-101 30l4-2M-126 46l17-5M-141 49l9-2"/>
+  <path fill="none" stroke-width="1.5" d="M-151 51L-129 45M-129 51L-111 45"/>
+ </g>
+ <path fill="none" stroke="#9f411c" stroke-width="1.7" d="M-83 43l2-4M-94 52l2-3M-87 52l2-4M-99 57l2-2M-111 61l3 1"/>
+</g>
+</svg>
